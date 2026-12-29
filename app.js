@@ -70,9 +70,9 @@ function honorRate(n,d){return d?(100*n/d).toFixed(1).replace('.',','):'0,0'}
 function personalHonors(){
  const pct=(a,b)=>b?(100*a/b).toFixed(1).replace('.',',')+'%':'0%';
  const specs={
-  'Настя 1':['Ночная редакция',p=>fmt(Array.from({length:6},(_,h)=>p.h.get(h)||0).reduce((a,b)=>a+b,0)),'сообщений с полуночи до 06:00'],
+  'Анастасия':['Ночная редакция',p=>fmt(Array.from({length:6},(_,h)=>p.h.get(h)||0).reduce((a,b)=>a+b,0)),'сообщений с полуночи до 06:00'],
   'Наталья':['Главный редактор',p=>fmt(p.start),'раз начинала разговор после паузы от часа'],
-  'Настя 3':['На прямой связи',p=>pct(p.reply,p.n),'сообщений являются прямыми ответами'],
+  'Настя Ш':['На прямой связи',p=>pct(p.reply,p.n),'сообщений являются прямыми ответами'],
   'Катя':['Вечерний эфир',p=>fmt(p.h.get(21)||0),'сообщений с 21:00 до 22:00'],
   'Анна':['Новостная лента',p=>pct(p.fw,p.n),'сообщений переслано из других источников'],
   'Регина':['Магнит реакций',p=>p.n?(100*p.rx/p.n).toFixed(1).replace('.',','):'0','реакций на каждые 100 сообщений'],
@@ -80,7 +80,7 @@ function personalHonors(){
   'Сергей':['Голос эфира',p=>fmt(p.types.get(7)||0),'голосовых сообщений'],
   'Ирина':['Министр поздравлений',p=>fmt(p.phrases.get(META.phrases.indexOf('с днем рождения'))||0),'раз употребила «с днем рождения» по словарю'],
   'Никита':['Стикерный продюсер',p=>fmt(p.types.get(2)||0),'отправленных стикеров'],
-  'Настя 2':['Служба добрых слов',p=>fmt(p.topics.get(META.topicLabels.indexOf('Поддержка и благодарность'))||0),'сообщений на тему поддержки и благодарности по словарю']
+  'Анастейша Ш':['Служба добрых слов',p=>fmt(p.topics.get(META.topicLabels.indexOf('Поддержка и благодарность'))||0),'сообщений на тему поддержки и благодарности по словарю']
  };
  return '<h3 class="general-awards-heading">У каждого своя суперсила</h3><div class="honors-grid">'+S.by.map((p,i)=>{let spec=specs[name(i)];if(!p.n||!spec)return '';let [title,value,desc]=spec;return '<article class="honor-card" style="--honor-color:'+color(i)+'"><div class="honor-person">'+avatar(i)+'<h3>'+esc(name(i))+'</h3></div><div class="honor-medals" style="grid-template-columns:1fr"><div class="honor-medal"><div class="honor-medal-title"><span class="honor-star">✦</span><h4>'+esc(title)+'</h4></div><strong>'+esc(value(p))+'</strong><p>'+esc(desc)+'</p></div></div></article>'}).join('')+'</div><p class="note">Одна персональная награда для каждого участника, выбранная по статистике всей истории. Числа отражают текущие фильтры. Это шуточные номинации, а не оценка личности.</p>'
 }
